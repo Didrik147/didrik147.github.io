@@ -1,0 +1,92 @@
+/* @import url('https://fonts.cdnfonts.com/css/libre-baskerville'); */
+
+@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400..700;1,400..700&display=swap');
+
+:root {
+    --yellow: rgba(215, 168, 66, 0.8);
+    --black: #000;
+    --white: #fff;
+}
+
+* {
+  font-family: "Libre Baskerville", serif;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 8px;
+  padding: 8px;
+}
+
+
+h1 {
+  font-size: 16px;
+  padding: 4px;
+  background-image: radial-gradient(var(--white), var(--yellow));
+  clip-path: polygon(0% 0%, 100% 0%, 100% 50%, 99.8% 54.9%, 99% 59.8%, 97.8% 64.5%, 96.2% 69.1%, 94.1% 73.6%, 91.6% 77.8%, 88.7% 81.7%, 85.4% 85.4%, 81.7% 88.7%, 77.8% 91.6%, 73.6% 94.1%, 69.1% 96.2%, 64.5% 97.8%, 59.8% 99%, 54.9% 99.8%, 50% 100%, 45.1% 99.8%, 40.2% 99%, 35.5% 97.8%, 30.9% 96.2%, 26.4% 94.1%, 22.2% 91.6%, 18.3% 88.7%, 14.6% 85.4%, 11.3% 81.7%, 8.4% 77.8%, 5.9% 73.6%, 3.8% 69.1%, 2.2% 64.5%, 1% 59.8%, 0.2% 54.9%, 0% 50%);
+  position: relative;
+  z-index: 5;
+}
+
+p {
+  padding: 4px;
+  padding-left: 6px;
+}
+
+img {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  object-fit: cover;
+  z-index: 2;
+}
+
+ul {
+  font-size: 10px;
+  margin-top: 6px;
+  margin-left: 16px;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bg-yellow {
+  background-color: var(--yellow)
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid black;
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11;
+  background-color: rgba(215, 168, 66, 1);
+  color: var(--white);
+}
+
+
+
+.card {
+  height: 3.5in;
+  width: 2.5in;
+  border-radius: 6px;
+  border: 0px solid black;
+  position: relative;
+}
+
+.flavor {
+  width: 100%;
+  font-size: 8px;
+  font-style: italic;
+  position: absolute;
+  bottom: 16px;
+  border-top: 1px solid black;
+}

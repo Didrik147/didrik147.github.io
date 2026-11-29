@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dominion - Flask</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+    integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+  <!-- Cinzel and Trajan Pro from CDNFonts -->
+  <link href="https://fonts.cdnfonts.com/css/cinzel" rel="stylesheet">
+  <link href="https://fonts.cdnfonts.com/css/trajan-pro" rel="stylesheet">
+
+  <!-- favicon -->
+  <link rel="icon" href="{{ url_for('static', filename='assets/120px-Base_Cards_icon.png') }}" type="image/png">
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="d-flex justify-content-center align-items-center min-vh-100">
+  <main class="container px-0" style="max-width: 480px;">
+    <div>
+      <h1 class="h3 text-center mb-4">Choose Dominion expansions</h1>
+
+      <form method="POST" class='container px-5'>
+        <div class="row g-2 mb-3">
+          <div class="col">
+            <label for="expansion1" class="form-label text-center">Choose first expansion:</label>
+            <select class="form-select" name="expansion1" id="expansion1">
+              <option value="Base">Base</option>
+              <option value="Intrigue">Intrigue</option>
+              <option value="Hinterlands" selected>Hinterlands</option>
+              <option value="Dark Ages">Dark Ages</option>
+              <option value="Adventures">Adventures</option>
+            </select>
+          </div>
+          <div class="col">
+            <label for="expansion2" class="form-label text-center">Choose second expansion:</label>
+            <select class="form-select" name="expansion2" id="expansion2">
+              <option value="Base">Base</option>
+              <option value="Intrigue">Intrigue</option>
+              <option value="Hinterlands" selected>Hinterlands</option>
+              <option value="Dark Ages">Dark Ages</option>
+              <option value="Adventures">Adventures</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn btn-primary w-100" type="submit">Submit Choices</button>
+      </form>
+
+      <hr />
+
+      {% if expansion1 and expansion2 %}
+      <div class="container my-1 px-0">
+        <h4 class="text-center mb-4">{{ expansion1 }} & {{ expansion2 }}</h4>
+
+        <div class="row row-cols-2 g-1">
+
+          {% for card in cards %}
+          <div class="col">
+            <div class="card border-0">
+              <div class="card-body p-1">
+                <!-- <p class="card-name">{{ card.name }}</p> -->
+                <img class="card-img" src="{{ card.image_url }}">
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </main>
+
+  <!-- Bootstrap JS Bundle (Popper included) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
+</body>
+
+</html>

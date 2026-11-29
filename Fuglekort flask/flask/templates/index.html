@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="no">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <title>Fuglekort</title>
+</head>
+
+<body>
+  <div class="card-grid">
+    {% for bird in birds %}
+    <div class="card bg-{{ bird.color | lower }}-light">
+
+      <!-- Cost -->
+      <div class="circle bg-{{ bird.color | lower }}-dark text-white">{{ bird.cost }}</div>
+
+      <!-- Name -->
+      <h1 class="text-center bg-{{ bird.color | lower }}-radial">{{ bird.name }}</h1>
+
+      <!-- Image -->
+      <div class="image-container">
+        <img src="{{ url_for('static', filename='images/' + bird.name + '.JPG') }}" 
+          alt="{{ bird.name }}"
+          loading="lazy">
+
+        <!-- Type -->
+        <div class="type bg-grey">{{ bird.family }}</div>
+      </div>
+
+      <!-- Abilities -->
+      <div class="abilities">
+        <p>{{ bird.ability }}</p>
+      </div>
+
+      <!-- Flavor text -->
+      <p class="flavor">{{ bird.flavor }}</p>
+
+      <!-- Power -->
+      <div class="power bg-black text-white">{{ bird.power }}</div>
+
+    </div>
+    {% endfor %}
+  </div>
+</body>
+
+</html>

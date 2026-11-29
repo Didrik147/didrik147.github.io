@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galleri</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&display=swap">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/gallery.css') }}">
+</head>
+<body>
+
+<header>
+  <h1>Fuglegalleri</h1>
+  <a href="/">← Tilbake</a>
+</header>
+
+<div class="filters">
+  <span>Filtrer:</span>
+  <button class="filter-btn active" data-filter="all">Alle</button>
+  <button class="filter-btn" data-filter="green">Grønn</button>
+  <button class="filter-btn" data-filter="yellow">Gul</button>
+  <button class="filter-btn" data-filter="blue">Blå</button>
+  <button class="filter-btn" data-filter="white">Hvit</button>
+</div>
+
+<div class="gallery">
+  {% for bird in birds %}
+  <div class="bird-card" data-color="{{ bird.color | lower }}">
+    <img
+      src="{{ url_for('static', filename='images/' + bird.name + '.JPG') }}"
+      alt="{{ bird.name }}"
+      loading="lazy"
+    >
+    <div class="bird-info">
+      <div class="name">{{ bird.name }}</div>
+      <div class="meta">
+        <span class="family">{{ bird.family }}</span>
+        {% if bird.order %}<span class="order">{{ bird.order }}</span>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% endfor %}
+</div>
+
+<p class="count" id="count">{{ birds | length }} fugler</p>
+
+<script src="{{ url_for('static', filename='js/gallery.js') }}"></script>
+</body>
+</html>

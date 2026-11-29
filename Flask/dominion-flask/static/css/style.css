@@ -1,0 +1,15 @@
+:root {
+    --blue: #3031df;
+    --brown: #b8a27d;
+    --yellow: #eedd00;
+}
+
+body {
+  font-family: 'Cinzel', serif;
+  /* font-family: 'Trajan Pro', serif; */
+}
+
+.color-primary {
+  background-color: var(--blue);
+  border-color: var(--blue);
+}
